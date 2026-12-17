@@ -1,0 +1,7 @@
+To propperly run this program, Welcome.py must be ran with all other files within the folder.
+
+user information: (not needed, can make own)
+
+driver information: username: Driver@gmail.com , password: taxibot86
+
+Admin unquie code: FFXUBERTTRS

@@ -392,19 +392,6 @@ class AdminDashboard(tk.Frame):
         self.Total_Bookings_Num.config(text=len(bookings))
 
 
-        self.Unassigned_Num = tk.Label(self, text="0", font=("Helvetica", 22))
-        self.Unassigned_Num.place(x=265, y=140, width=180, height=50)
-
-        #increases the value of unassigned bookings and displays it
-        unassigned = 0
-
-        for booking in bookings:
-            if booking["status"] == "Unassigned":
-                unassigned += 1
-
-        self.Unassigned_Num.config(text=unassigned)
-
-
         self.Total_Bookings_Text = tk.Label(self, text="Total Bookings", font=("Helvetica", 14))
         self.Total_Bookings_Text.place(x=30, y=200, width=140, height=40)
 
@@ -446,7 +433,7 @@ class AdminDashboard(tk.Frame):
         self.login_window = Login_win(self.root)
 
     def on_Assign_Driver_But(self):
-        global unassigned
+
         with open("Bookings.json", "r") as file:
             bookings = json.load(file)
         for booking in bookings:
@@ -536,16 +523,15 @@ class DriverDashboard(tk.Frame):
 
     #upon accepting the stored json file is changed to show that the booking is accepted
     def on_Accept_Trip(self):
-
         with open("Bookings.json", "r") as file:
             bookings = json.load(file)
+
         for booking in bookings:
             booking["status"] = "Accepted"
+
         with open("Bookings.json", "w") as file:
             json.dump(bookings, file, indent=4)
-        for booking in bookings:
-            unassigned -= 1
-
+        messagebox.showinfo("Success", "assigned.")
 
 
 
